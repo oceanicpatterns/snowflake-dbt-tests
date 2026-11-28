@@ -106,7 +106,8 @@ dbt test --target local
 ```bash
 export SNOWFLAKE_ACCOUNT="..."
 export SNOWFLAKE_USER="..."
-export SNOWFLAKE_PASSWORD="..."
+export SNOWFLAKE_PRIVATE_KEY_PATH="$HOME/.snowflake/rsa_key.p8"   # key-pair auth, keep outside the repo
+export SNOWFLAKE_PRIVATE_KEY_PASSPHRASE="..."                 # only if the key is encrypted
 export SNOWFLAKE_ROLE="SYSADMIN"
 export SNOWFLAKE_WAREHOUSE="..."
 export SNOWFLAKE_DATABASE="..."
@@ -128,9 +129,11 @@ python scripts/calculate_daily_sales.py
 
 ## Configuration and Security
 
-- Secrets are read from environment variables.
-- No credentials are committed in the repository.
+- Secrets are read from environment variables; no credentials are committed.
+- Snowflake uses key-pair auth, not passwords. Private key files are git-ignored.
 - CI includes `gitleaks` secret scanning.
+- GitHub Actions are pinned to commit SHAs; Dependabot keeps actions, pip and npm deps current.
+- Report vulnerabilities privately: see [`SECURITY.md`](SECURITY.md).
 
 ## Testing Strategy
 

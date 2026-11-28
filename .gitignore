@@ -17,6 +17,11 @@ logs/
 .env
 .env.*
 
+# Private keys (e.g. Snowflake key-pair auth)
+*.p8
+*.pem
+*.key
+
 # OS/editor
 .DS_Store
 Thumbs.db
