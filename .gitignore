@@ -13,7 +13,7 @@ dbt_packages/
 logs/
 
 # Local profiles and env
-profiles.yml
+/profiles.yml
 .env
 .env.*
 
